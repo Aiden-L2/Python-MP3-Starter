@@ -18,11 +18,12 @@ pygame.mixer.init()
 
 def choice():
     x = print(input("pick a song:"))
+    for song in playlist:
+        if x.lower() == song['name'].lower():
+            pygame.mixer.music.load(playlist["file"])
+            pygame.mixer.music.play()
+            print("Your music:")
 
-    if x == playlist:
-        pygame.mixer.music.load(playlist["file"][x])
-        pygame.mixer.music.play()
-        
 choice()
 
 while pygame.mixer.music.get_busy():
