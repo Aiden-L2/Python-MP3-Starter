@@ -3,20 +3,24 @@ import time
 
 playlist = [
     {
-    "name": "Chaos",
-    "file": "ChaosConstruct.mp3"
+    "name": "ChaosConstruct",
+    "file": "ChaosConstruct.mp3",
+    "image": "Playful.png",
     },
     {
     "name": "Deadlock",
-    "file": "DeadLock.mp3" 
+    "file": "DeadLock.mp3",
+    "image": "",
     },
     {
-    "name": "Playful",
-    "file": "PlayfulMassacre.mp3" 
+    "name": "PlayfulMassacre",
+    "file": "PlayfulMassacre.mp3", 
+    "image": "",
     },
     {
-    "name": "Fire",
-    "file": "PlayWithFire.mp3" 
+    "name": "PlayingWithFire",
+    "file": "PlayWithFire.mp3", 
+    "image": "",
     },
 ]
 import tkinter as tk
@@ -33,52 +37,51 @@ albulm.pack(pady=30)
 button_row = tk.Frame(Either)
 button_row.pack(pady=10)
 
-tk.Button(button_row, text="Deadlock").pack(side="left", padx=5)
-tk.Button(button_row, text="ChaosConstruct").pack(side="left", padx=5)
-
-def on_click():
-    for song in playlist:
-        pygame.mixer.music.load("DeadLock.mp3")
-        pygame.mixer.music.play()
-        print(f"Your music: {song['name']}")
-        while pygame.mixer.music.get_busy():
-            time.sleep(1)
-root = tk.Tk()
-
-
-btn = tk.Button(root, text="Deadlock", command=on_click)
-btn.pack(pady=20)
-
-root.mainloop()
-
-
-""" TripleT = tk.Label(
-    Either,
-
-    text = "Song: "
-)
- """
-
-
-
-
-Either.mainloop()
 
 pygame.init()
 pygame.mixer.init()
 
+def choice(file, name, image):
+    pygame.mixer.music.load(file)
+    pygame.mixer.music.play()
+    TripleT.config(text="Playing: " + name)
+    img = tk.PhotoImage(file=image)
+    pic.config(image=img)
+    pic.image = img
 
-def choice():
-    boing = input("pick a song:")
-    for song in playlist:
-        if boing.lower() == song['name'].lower():
-            pygame.mixer.music.load(song["file"])
-            pygame.mixer.music.play()
-            print(f"Your music: {song['name']}")
-            while pygame.mixer.music.get_busy():
-                time.sleep(1)
-choice()
+
 
 import tkinter as tk
+
+TripleT = tk.Label(
+    Either,
+    text = "Song choice: ",
+    bg = "#16006E",
+    fg = "Black",
+    font=("Arial", 11, "bold"),
+)
+
+pic = tk.Label(Either,)
+pic.pack(pady=25)
+
+for song in playlist:
+    tk.Button(
+        Either,
+        text=song["name"],
+        width=30,
+        bg = "#16006E",
+        fg="lime",
+        relief=("raised"),
+        font=("Arial", 11, "bold"),
+        command=lambda f=song["file"], n=song["name"], i=song["image"]: choice(f, n, i)
+    ).pack(pady=10)
+
+Either.mainloop()
+
+
+
+
+
+
 
 
