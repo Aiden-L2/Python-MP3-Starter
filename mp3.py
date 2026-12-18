@@ -5,28 +5,33 @@ playlist = [
     {
     "name": "ChaosConstruct",
     "file": "ChaosConstruct.mp3",
-    "image": "Playful.png",
+    "image": "ChaosConstruct.png",
     },
     {
     "name": "Deadlock",
     "file": "DeadLock.mp3",
-    "image": "",
+    "image": "Deadlock.png",
     },
     {
     "name": "PlayfulMassacre",
     "file": "PlayfulMassacre.mp3", 
-    "image": "",
+    "image": "Playful.png",
     },
     {
     "name": "PlayingWithFire",
-    "file": "PlayWithFire.mp3", 
-    "image": "",
+    "file": "PlayingWithFire.mp3", 
+    "image": "PlayingWithFire.png",
+    },
+    {
+    "name": "DOES HE SAC THE QUEEN?!?!?!?!?!(sound board)",
+    "file": "SAC THE QUEEN.mp3", 
+    "image": "Image5.png",
     },
 ]
 import tkinter as tk
 
 Either = tk.Tk()
-Either.geometry("300x200")
+Either.geometry("600x600")
 
 Either.title("TortainTheTemu Spotify")
 Either.configure(bg= "#16006E")
@@ -69,8 +74,8 @@ for song in playlist:
         Either,
         text=song["name"],
         width=30,
-        bg = "#16006E",
-        fg="lime",
+        bg = "#158DAC",
+        fg="White",
         relief=("raised"),
         font=("Arial", 11, "bold"),
         command=lambda f=song["file"], n=song["name"], i=song["image"]: choice(f, n, i)
